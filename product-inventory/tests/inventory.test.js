@@ -124,10 +124,26 @@ describe('sortInventory', () => {
   test('should sort items in descending stock order', () => {
     const products = [
       { item: "Mobile", stock: 2 },
-      { item: "Ipad", stock: 19 }
+      { item: "Ipad", stock: 19 },
+      { item: "charger", stock: 10 }
     ];
 
-    expect(sortInventory(products)).toEqual([
+    expect(sortInventory(products,"stock")).toEqual([
+      { item: "Ipad", stock: 19 },
+      { item: "charger", stock: 10 },
+      { item: "Mobile", stock: 2 }
+    ]);
+
+    });
+    test('should sort items in alphabetical order by item name', () => {
+      const products = [
+        { item: "Mobile", stock: 2 },
+        { item: "Ipad", stock: 19 },
+        { item: "charger", stock: 10 }
+      ];
+
+     expect(sortInventory(products,"item")).toEqual([
+      { item: "charger", stock: 10 },
       { item: "Ipad", stock: 19 },
       { item: "Mobile", stock: 2 }
     ]);
@@ -136,8 +152,8 @@ describe('sortInventory', () => {
   // Negative case
   test('should throw error for negative stock values', () => {
     expect(() =>
-      sortInventory([{ item: "Mobile", stock: -2 }])
-    ).toThrow('items cannot have negative stock values');
+      sortInventory([{ item: "Mobile", stock: -2 }],"stock")
+    ).toThrow("stock cannot be negative");;
   });
 
   // Edge case: all zero stock
@@ -147,7 +163,9 @@ describe('sortInventory', () => {
       { item: "Mobile", stock: 0 }
     ];
 
-    expect(sortInventory(products)).toEqual(products);
+    expect(sortInventory(products,"stock")).toEqual( [
+        { item: "Laptop", stock: 0 },
+        { item: "Mobile", stock: 0 }]);
   });
 
   // Mixed case
@@ -158,7 +176,7 @@ describe('sortInventory', () => {
       { item: "Ipad", stock: 0 }
     ];
 
-    expect(sortInventory(products)).toEqual([
+    expect(sortInventory(products,"stock")).toEqual([
       { item: "Mobile", stock: 20 },
       { item: "Laptop", stock: 0 },
       { item: "Ipad", stock: 0 }
